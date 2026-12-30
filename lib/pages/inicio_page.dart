@@ -1,8 +1,16 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class InicioPage extends StatelessWidget {
-  const InicioPage({super.key});
+  final String nomeUsuario;
+  final VoidCallback? onIniciarCorrida;
+
+  const InicioPage({
+    super.key,
+    this.nomeUsuario = 'Corredor',
+    this.onIniciarCorrida,
+  });
 
   static const Color fundo = Color(0xFF0B0E17);
   static const Color ciano = Color(0xFF4FC3F7);
@@ -15,7 +23,9 @@ class InicioPage extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardFundo,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.05),
+        ),
       ),
       child: child,
     );
@@ -36,15 +46,37 @@ class InicioPage extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             rotulo,
-            style: GoogleFonts.poppins(color: textoSuave, fontSize: 11),
+            style: GoogleFonts.poppins(
+              color: textoSuave,
+              fontSize: 11,
+            ),
           ),
         ],
       ),
     );
   }
 
+  void _iniciar(BuildContext context) {
+    if (onIniciarCorrida != null) {
+      onIniciarCorrida!();
+      return;
+    }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'A navegação para a corrida será conectada ao painel.',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final nome = nomeUsuario.trim().isEmpty
+        ? 'Corredor'
+        : nomeUsuario.trim().split(' ').first;
+
     return Scaffold(
       backgroundColor: fundo,
       body: SafeArea(
@@ -53,9 +85,9 @@ class InicioPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Saudação
+              // SAUDAÇÃO
               Text(
-                'Olá, corredor! 👋',
+                'Olá, $nome! 👋',
                 style: GoogleFonts.poppins(
                   color: Colors.white,
                   fontSize: 24,
@@ -65,16 +97,22 @@ class InicioPage extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 'Pronto para correr hoje?',
-                style: GoogleFonts.poppins(color: ciano, fontSize: 13),
+                style: GoogleFonts.poppins(
+                  color: ciano,
+                  fontSize: 13,
+                ),
               ),
               const SizedBox(height: 24),
 
-              // Botão iniciar corrida
+              // INICIAR CORRIDA
               Container(
                 height: 56,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF5B6CFF), Color(0xFF5AD0FF)],
+                    colors: [
+                      Color(0xFF5B6CFF),
+                      Color(0xFF5AD0FF),
+                    ],
                   ),
                   borderRadius: BorderRadius.circular(30),
                 ),
@@ -82,13 +120,14 @@ class InicioPage extends StatelessWidget {
                   color: Colors.transparent,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(30),
-                    onTap: () {
-                      // Depois: abrir a aba de Corrida
-                    },
+                    onTap: () => _iniciar(context),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.directions_run, color: Colors.white),
+                        const Icon(
+                          Icons.directions_run,
+                          color: Colors.white,
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           'Iniciar corrida',
@@ -105,7 +144,7 @@ class InicioPage extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // Resumo da semana
+              // RESUMO DA SEMANA
               Text(
                 'Resumo da semana',
                 style: GoogleFonts.poppins(
@@ -115,24 +154,26 @@ class InicioPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
+
               _card(
                 child: Row(
                   children: [
-                    _numero('12,4 km', 'Distância'),
-                    _numero('1h 12m', 'Tempo'),
-                    _numero('3', 'Corridas'),
+                    _numero('0 km', 'Distância'),
+                    _numero('0h 00m', 'Tempo'),
+                    _numero('0', 'Corridas'),
                   ],
                 ),
               ),
               const SizedBox(height: 16),
 
-              // Meta da semana
+              // META DA SEMANA
               _card(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment:
+                          MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           'Meta da semana',
@@ -143,7 +184,7 @@ class InicioPage extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '12,4 / 20 km',
+                          '0 / 20 km',
                           style: GoogleFonts.poppins(
                             color: ciano,
                             fontSize: 12,
@@ -154,11 +195,12 @@ class InicioPage extends StatelessWidget {
                     const SizedBox(height: 12),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: LinearProgressIndicator(
-                        value: 12.4 / 20,
+                      child: const LinearProgressIndicator(
+                        value: 0,
                         minHeight: 8,
-                        backgroundColor: Colors.white.withValues(alpha: 0.08),
-                        valueColor: const AlwaysStoppedAnimation(ciano),
+                        backgroundColor: Color(0xFF252D40),
+                        valueColor:
+                            AlwaysStoppedAnimation(ciano),
                       ),
                     ),
                   ],
@@ -166,7 +208,7 @@ class InicioPage extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // Última corrida
+              // ÚLTIMA CORRIDA
               Text(
                 'Última corrida',
                 style: GoogleFonts.poppins(
@@ -176,17 +218,23 @@ class InicioPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
+
               _card(
                 child: Row(
                   children: [
-                    const Icon(Icons.directions_run, color: ciano, size: 32),
+                    const Icon(
+                      Icons.directions_run,
+                      color: ciano,
+                      size: 32,
+                    ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Ontem, 18:30',
+                            'Nenhuma corrida registrada',
                             style: GoogleFonts.poppins(
                               color: Colors.white,
                               fontSize: 14,
@@ -194,7 +242,7 @@ class InicioPage extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '5,2 km  •  Ritmo 5:45 /km',
+                            'Suas atividades aparecerão aqui.',
                             style: GoogleFonts.poppins(
                               color: textoSuave,
                               fontSize: 12,
